@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "postgres-plan-regression-gate"
+version = "1.0.0"
+description = "Deterministic EXPLAIN plan-shape and cost-ratio regression gate for PostgreSQL"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [
+    { name = "Hanuma Venkata Vijay Kamal Konduri", email = "vijaykamalk@mycvcareer.com" }
+]
+license = { text = "MIT" }
+dependencies = []
+
+[project.scripts]
+postgres-plan-regression-gate = "postgres_plan_regression_gate.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint.per-file-ignores]
+"tools/render_pages.py" = ["E501"]
