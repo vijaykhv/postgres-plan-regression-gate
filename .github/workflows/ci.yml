@@ -1,0 +1,76 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install package (no extras)
+        run: pip install --no-deps -e .
+
+      - name: Repository hygiene checks
+        env:
+          PYTHONPATH: src
+        run: python tools/check_repo_hygiene.py
+
+      - name: Lint and AST checks
+        env:
+          PYTHONPATH: src
+        run: python tools/check_lint.py
+
+      - name: GitHub Pages and link integrity check
+        env:
+          PYTHONPATH: src
+        run: python tools/verify_pages.py
+
+      - name: Run unit tests and line coverage
+        env:
+          PYTHONPATH: src
+        run: python tools/run_tests.py
+
+      - name: Verify committed README receipts
+        env:
+          PYTHONPATH: src
+        run: python tools/check_numbers.py
+
+      - name: Write job summary
+        if: always()
+        run: |
+          if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
+            echo "### postgres-plan-regression-gate CI Verification (Python ${{ matrix.python-version }})" >> "$GITHUB_STEP_SUMMARY"
+            python -c "import json; d=json.load(open('coverage.json')); print(f'- Line coverage: **{d[\"coverage_pct\"]}%** ({d[\"covered_lines\"]}/{d[\"executable_lines\"]})')" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload test and coverage artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verify-artifacts-py${{ matrix.python-version }}
+          path: |
+            junit.xml
+            coverage.json
+          if-no-files-found: warn
