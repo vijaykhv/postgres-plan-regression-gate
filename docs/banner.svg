@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="280" viewBox="0 0 1200 280" role="img" aria-label="postgres-plan-regression-gate banner">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1220"/>
+      <stop offset="55%" stop-color="#111c33"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="titleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <linearGradient id="barGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6366f1" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.2"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="280" rx="16" fill="url(#bg)"/>
+  <rect x="0" y="0" width="1200" height="6" rx="3" fill="url(#barGrad)"/>
+  <g opacity="0.16" stroke="#6366f1" stroke-width="1.5" fill="none">
+    <path d="M840 40 L940 90 L1040 55 L1140 120"/>
+    <path d="M860 150 L960 110 L1060 175 L1150 140"/>
+    <path d="M880 220 L990 190 L1090 235 L1160 205"/>
+    <circle cx="940" cy="90" r="6" fill="#6366f1"/>
+    <circle cx="1040" cy="55" r="5" fill="#38bdf8"/>
+    <circle cx="960" cy="110" r="5" fill="#38bdf8"/>
+    <circle cx="1060" cy="175" r="6" fill="#6366f1"/>
+    <circle cx="990" cy="190" r="5" fill="#6366f1"/>
+  </g>
+  <rect x="48" y="38" width="132" height="28" rx="14" fill="#1e293b" stroke="#6366f1" stroke-width="1"/>
+  <text x="114" y="57" text-anchor="middle" fill="#6366f1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700">SIDE CASE STUDY</text>
+  <text x="48" y="132" fill="url(#titleGrad)" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="44" font-weight="800" letter-spacing="-0.8">postgres-plan-regression-gate</text>
+  <text x="48" y="176" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="19">Deterministic EXPLAIN plan-shape and cost-ratio regression gate for PostgreSQL</text>
+  <rect x="48" y="206" width="540" height="36" rx="8" fill="#172554" stroke="#38bdf8" stroke-opacity="0.45"/>
+  <text x="64" y="229" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="600">worst_buffer_ratio: 18.38 | 75 tests | 98.55% cov</text>
+  <text x="1152" y="242" text-anchor="end" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">@vijaykhv</text>
+</svg>
