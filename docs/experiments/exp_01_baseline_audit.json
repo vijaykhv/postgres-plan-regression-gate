@@ -1,0 +1,23 @@
+{
+  "name": "exp_01_baseline_audit",
+  "seed": 20260417,
+  "sample_size": 240,
+  "headline_metric_name": "worst_buffer_ratio",
+  "headline_metric_value": 18.38,
+  "resolution_floor_pct": 2.5,
+  "uncomfortable_finding": "3 skewed queries fell back to Seq Scan with a 18.38x buffer-read spike.",
+  "details": {
+    "headline_metric_name": "worst_buffer_ratio",
+    "headline_metric_value": 18.38,
+    "uncomfortable_finding": "3 skewed queries fell back to Seq Scan with a 18.38x buffer-read spike.",
+    "plan_audit": {
+      "queries_audited": 40,
+      "seq_scan_fallbacks": 3,
+      "worst_buffer_ratio": 18.38,
+      "mean_baseline_buffers": 104.9,
+      "mean_candidate_buffers": 143.0,
+      "estimate_miscalibrated_queries": 3
+    },
+    "resolution_floor_pct": 2.5
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "metrics": {
+    "tests_total": 75,
+    "coverage_line_pct": 98.55,
+    "experiments_total": 3,
+    "adrs_total": 3,
+    "headline_value": 18.38,
+    "larger_cohort_value": 18.38,
+    "resolution_floor_pct": 2.5
+  },
+  "anchors": {
+    "tests_total": [
+      "{} tests"
+    ],
+    "coverage_line_pct": [
+      "{}% line coverage"
+    ],
+    "experiments_total": [
+      "{} deterministic experiments"
+    ],
+    "adrs_total": [
+      "{} Architecture Decision Records"
+    ],
+    "headline_value": [
+      "baseline figure of {}",
+      "headline measurement: {}"
+    ],
+    "larger_cohort_value": [
+      "larger-cohort value of {}"
+    ],
+    "resolution_floor_pct": [
+      "resolution floor of {}%"
+    ]
+  },
+  "checked_documents": [
+    "README.md",
+    "CHANGELOG.md",
+    "docs/adr/ADR-001.md",
+    "docs/adr/ADR-002.md",
+    "docs/adr/ADR-003.md"
+  ],
+  "note": "Produced by running the test suite and deterministic experiments."
+}
